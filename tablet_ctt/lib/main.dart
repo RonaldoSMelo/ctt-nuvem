@@ -16,10 +16,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import 'frame.dart';
+import 'painel_bluetooth.dart';
 
 const String ordsUrl = 'http://localhost:8080/ords/ctt/telemetria/lote';
 const int loteMax = 50;
@@ -41,7 +43,11 @@ class TabletApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
       ),
-      home: const Painel(),
+      // No Android usamos o Bluetooth real; nas demais plataformas (web,
+      // desktop) seguimos no modo simulado, que roda em qualquer lugar.
+      home: (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+          ? const PainelBluetooth()
+          : const Painel(),
     );
   }
 }

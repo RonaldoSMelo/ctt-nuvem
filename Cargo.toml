@@ -13,3 +13,6 @@ serde_json = "1"
 chrono = "0.4"
 ureq = { version = "2", default-features = false }
 uuid = { version = "1", features = ["v4"] }
+# Porta serial para o aparelho falar por uma porta COM Bluetooth (SPP) no teste
+# note <-> celular. So o binario `aparelho_serial` usa.
+serialport = "4"

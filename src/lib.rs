@@ -6,4 +6,5 @@
 //! fiquem sempre simétricas.
 
 pub mod frame;
+pub mod simulador;
 pub mod sinais;
